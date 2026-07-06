@@ -1,0 +1,12 @@
+# Never commit real credentials
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Logs (keep the sample log in the repo if you want to show it in your submission,
+# but you likely don't want every local test run committed)
+logs/*.log.*
