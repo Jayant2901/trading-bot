@@ -182,6 +182,7 @@ def check_auth():
         return render_template("index.html", **base_ctx)
 
     can_trade = info.get("canTrade")
+    logger.info("Auth check succeeded: canTrade=%s", can_trade)
     base_ctx["success"] = True
     base_ctx["auth_check_result"] = {
         "can_trade": can_trade,

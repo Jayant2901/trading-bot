@@ -140,6 +140,7 @@ def run_check_auth(args) -> int:
         return 1
 
     can_trade = info.get("canTrade")
+    logger.info("Auth check succeeded: canTrade=%s", can_trade)
     print("SUCCESS: credentials are valid and reachable.")
     print(f"canTrade: {can_trade}")
     if can_trade is False:

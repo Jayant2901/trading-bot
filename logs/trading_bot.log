@@ -1,27 +1,29 @@
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
-2026-07-06 11:06:50 | INFO     | trading_bot.client | [DRY RUN] Simulating MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
-2026-07-06 11:06:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.01', 'executedQty': '0.01', 'avgPrice': '50000.00', 'price': '0'}
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=FILLED executedQty=0.01
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order request: BTCUSDT SELL LIMIT qty=0.01 price=65000 stop_price=-
-2026-07-06 11:06:50 | INFO     | trading_bot.client | [DRY RUN] Simulating LIMIT SELL order: symbol=BTCUSDT qty=0.01 price=65000 stop_price=-
-2026-07-06 11:06:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.01', 'executedQty': '0', 'avgPrice': '0.00', 'price': '65000', 'stopPrice': '0'}
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order request: ETHUSDT BUY STOP_MARKET qty=0.5 price=- stop_price=3200
-2026-07-06 11:06:50 | INFO     | trading_bot.client | [DRY RUN] Simulating STOP_MARKET BUY order: symbol=ETHUSDT qty=0.5 price=- stop_price=3200
-2026-07-06 11:06:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'ETHUSDT', 'status': 'NEW', 'side': 'BUY', 'type': 'STOP_MARKET', 'origQty': '0.5', 'executedQty': '0', 'avgPrice': '0.00', 'price': '0', 'stopPrice': '3200'}
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
-2026-07-06 11:06:50 | ERROR    | trading_bot.cli | Input validation failed: price is required for this order type.
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
-2026-07-06 11:06:50 | INFO     | trading_bot.client | [DRY RUN] Simulating MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
-2026-07-06 11:06:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.01', 'executedQty': '0.01', 'avgPrice': '50000.00', 'price': '0'}
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=FILLED executedQty=0.01
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order request: BTCUSDT SELL LIMIT qty=0.01 price=65000 stop_price=-
-2026-07-06 11:06:50 | INFO     | trading_bot.client | [DRY RUN] Simulating LIMIT SELL order: symbol=BTCUSDT qty=0.01 price=65000 stop_price=-
-2026-07-06 11:06:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.01', 'executedQty': '0', 'avgPrice': '0.00', 'price': '65000', 'stopPrice': '0'}
-2026-07-06 11:06:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
-2026-07-06 11:06:51 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
-2026-07-06 11:06:51 | INFO     | trading_bot.client | Placing MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
-2026-07-06 11:06:51 | DEBUG    | trading_bot.client | REQUEST POST https://testnet.binancefuture.com/fapi/v1/order params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1783336011071, 'recvWindow': 5000}
-2026-07-06 11:06:51 | DEBUG    | trading_bot.client | RESPONSE POST https://testnet.binancefuture.com/fapi/v1/order status=403 body=Host not in allowlist: testnet.binancefuture.com. Add this host to your network egress settings to allow access.
-2026-07-06 11:06:51 | ERROR    | trading_bot.client | Binance rejected request: code=403 msg=Unknown error
-2026-07-06 11:06:51 | ERROR    | trading_bot.orders | Order rejected by Binance: Binance API error 403 (HTTP 403): Unknown error
+2026-07-06 11:10:50 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
+2026-07-06 11:10:50 | INFO     | trading_bot.client | [DRY RUN] Simulating MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
+2026-07-06 11:10:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.01', 'executedQty': '0.01', 'avgPrice': '50000.00', 'price': '0'}
+2026-07-06 11:10:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=FILLED executedQty=0.01
+2026-07-06 11:10:50 | INFO     | trading_bot.orders | Order request: BTCUSDT SELL LIMIT qty=0.01 price=65000 stop_price=-
+2026-07-06 11:10:50 | INFO     | trading_bot.client | [DRY RUN] Simulating LIMIT SELL order: symbol=BTCUSDT qty=0.01 price=65000 stop_price=-
+2026-07-06 11:10:50 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.01', 'executedQty': '0', 'avgPrice': '0.00', 'price': '65000', 'stopPrice': '0'}
+2026-07-06 11:10:50 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order request: ETHUSDT BUY STOP_MARKET qty=0.5 price=- stop_price=3200
+2026-07-06 11:10:51 | INFO     | trading_bot.client | [DRY RUN] Simulating STOP_MARKET BUY order: symbol=ETHUSDT qty=0.5 price=- stop_price=3200
+2026-07-06 11:10:51 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'ETHUSDT', 'status': 'NEW', 'side': 'BUY', 'type': 'STOP_MARKET', 'origQty': '0.5', 'executedQty': '0', 'avgPrice': '0.00', 'price': '0', 'stopPrice': '3200'}
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
+2026-07-06 11:10:51 | ERROR    | trading_bot.cli | Input validation failed: price is required for this order type.
+2026-07-06 11:10:51 | INFO     | trading_bot.cli | Auth check succeeded: canTrade=True
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
+2026-07-06 11:10:51 | INFO     | trading_bot.client | [DRY RUN] Simulating MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
+2026-07-06 11:10:51 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'side': 'BUY', 'type': 'MARKET', 'origQty': '0.01', 'executedQty': '0.01', 'avgPrice': '50000.00', 'price': '0'}
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=FILLED executedQty=0.01
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order request: BTCUSDT SELL LIMIT qty=0.01 price=65000 stop_price=-
+2026-07-06 11:10:51 | INFO     | trading_bot.client | [DRY RUN] Simulating LIMIT SELL order: symbol=BTCUSDT qty=0.01 price=65000 stop_price=-
+2026-07-06 11:10:51 | DEBUG    | trading_bot.client | [DRY RUN] Simulated response: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'NEW', 'side': 'SELL', 'type': 'LIMIT', 'origQty': '0.01', 'executedQty': '0', 'avgPrice': '0.00', 'price': '65000', 'stopPrice': '0'}
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order accepted: orderId=1000001 status=NEW executedQty=0
+2026-07-06 11:10:51 | INFO     | trading_bot.webapp | Auth check succeeded: canTrade=True
+2026-07-06 11:10:51 | INFO     | trading_bot.orders | Order request: BTCUSDT BUY MARKET qty=0.01 price=- stop_price=-
+2026-07-06 11:10:51 | INFO     | trading_bot.client | Placing MARKET BUY order: symbol=BTCUSDT qty=0.01 price=- stop_price=-
+2026-07-06 11:10:51 | DEBUG    | trading_bot.client | REQUEST POST https://testnet.binancefuture.com/fapi/v1/order params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1783336251758, 'recvWindow': 5000}
+2026-07-06 11:10:51 | DEBUG    | trading_bot.client | RESPONSE POST https://testnet.binancefuture.com/fapi/v1/order status=403 body=Host not in allowlist: testnet.binancefuture.com. Add this host to your network egress settings to allow access.
+2026-07-06 11:10:51 | ERROR    | trading_bot.client | Binance rejected request: code=403 msg=Unknown error
+2026-07-06 11:10:51 | ERROR    | trading_bot.orders | Order rejected by Binance: Binance API error 403 (HTTP 403): Unknown error
