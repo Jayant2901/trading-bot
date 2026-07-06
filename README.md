@@ -1,9 +1,10 @@
 # Simplified Trading Bot — Binance Futures Testnet (USDT-M)
 
-A small, structured Python CLI app for placing MARKET, LIMIT, and STOP orders
-on Binance's USDT-M Futures **Testnet**, with request/response logging, input
-validation, and a `--check-auth` diagnostic command for isolating credential
-and permission errors.
+A small, structured Python app for placing MARKET, LIMIT, and STOP orders
+on Binance's USDT-M Futures **Testnet**, usable from a CLI or a lightweight
+local web UI, with request/response logging, input validation, and a
+`--check-auth` diagnostic command for isolating credential and permission
+errors.
 
 ## Project Structure
 
@@ -15,7 +16,12 @@ trading_bot/
     orders.py         # Order placement logic, response normalization, logging
     validators.py     # CLI input validation (symbol, side, type, qty, price)
     logging_config.py # Rotating file handler + console handler setup
+  templates/
+    index.html         # Web UI page (form + results)
+  static/
+    style.css           # Web UI styling
   cli.py               # argparse-based CLI entry point
+  webapp.py            # Flask web UI entry point (bonus)
   logs/
     trading_bot.log    # Sample log (see "Sample logs" below)
   .env.example         # Template - copy to .env and fill in your own credentials
@@ -27,6 +33,11 @@ trading_bot/
 Note: `.env` itself is **not** part of this repo — you create it locally
 from `.env.example` (see step 3 below), and `.gitignore` keeps it out of
 version control so credentials never get committed.
+
+`webapp.py` is a thin UI layer only — it imports and reuses `bot/client.py`,
+`bot/orders.py`, and `bot/validators.py` directly, the exact same backend
+code `cli.py` uses. No order logic is duplicated between the CLI and the
+web UI.
 
 The design keeps three layers separate on purpose:
 - **`client.py`** knows about HTTP, HMAC signing, and Binance's endpoint paths. It's the only file that talks to the network.
@@ -100,7 +111,31 @@ for testing the CLI, validation, and logging without touching the network:
 python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01 --dry-run
 ```
 
-### Diagnosing credential/permission errors: `--check-auth`
+### Web UI (Bonus)
+
+A lightweight local web interface is included as an alternative to the CLI.
+It's a simple Flask app with a form — no separate frontend build step, no
+JavaScript framework, just server-rendered HTML.
+
+```bash
+python webapp.py
+```
+Then open **http://127.0.0.1:5000** in a browser. Fill in the order form
+(fields for price/stop-price show or hide automatically based on the
+selected order type), check "Dry run" if you want to test without touching
+the network, and click **Place Order**. A **Check Credentials** button is
+also available, which runs the same read-only auth check as `--check-auth`
+on the CLI.
+
+The web UI reuses the exact same backend as the CLI (`bot/client.py`,
+`bot/orders.py`, `bot/validators.py`) — it's a thin form on top, not a
+separate implementation. Your API credentials are read server-side from
+`.env` and are never sent to or visible in the browser.
+
+This is a local development tool (Flask's built-in server), not meant to be
+exposed to the internet or used as a production deployment.
+
+## Diagnosing credential/permission errors: `--check-auth`
 If you're getting `-2015 Invalid API-key, IP, or permissions for action` when
 placing an order, run this first:
 ```bash
@@ -182,16 +217,20 @@ use isn't noisy.
 ## Sample Logs
 
 `logs/trading_bot.log` in this repo was generated using `--dry-run` (see
-Assumptions below for why) and contains, in order:
-1. A simulated **MARKET** order (BTCUSDT BUY, filled)
-2. A simulated **LIMIT** order (BTCUSDT SELL, resting as NEW)
-3. A simulated **STOP_MARKET** bonus-type order (ETHUSDT BUY)
-4. A validation-error case (LIMIT order submitted without a price)
-5. A real signed HTTP request to `https://testnet.binancefuture.com/fapi/v1/order` — showing the exact request/response cycle and error handling against the live endpoint URL (this last request was rejected only because the sandbox this project was built in blocks outbound calls to that domain; see Assumptions)
+Assumptions below for why) and demonstrates both interfaces writing to the
+same log, in order:
+1. **CLI**: a simulated MARKET order (BTCUSDT BUY, filled)
+2. **CLI**: a simulated LIMIT order (BTCUSDT SELL, resting as NEW)
+3. **CLI**: a simulated STOP_MARKET bonus-type order (ETHUSDT BUY)
+4. **CLI**: a validation-error case (LIMIT order submitted without a price)
+5. **CLI**: `--check-auth` (dry-run)
+6. **Web UI**: a simulated MARKET order and a simulated LIMIT order, submitted through the Flask form
+7. **Web UI**: a credentials check via the "Check Credentials" button
+8. A real signed HTTP request to `https://testnet.binancefuture.com/fapi/v1/order` — showing the exact request/response cycle and error handling against the live endpoint URL (this last request was rejected only because the sandbox this project was built in blocks outbound calls to that domain; see Assumptions)
 
-Running any command in this README without `--dry-run` and with a valid
-testnet API key will append genuine testnet request/response entries in the
-same format to this same file.
+Running any command in this README (CLI or Web UI) without `--dry-run` /
+"Dry run" checked, and with a valid testnet API key, will append genuine
+testnet request/response entries in the same format to this same file.
 
 ## Assumptions & Notes
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trading Bot — Binance Futures Testnet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Trading Bot <span class="badge">Futures Testnet</span></h1>
+      <div class="creds-status {{ 'ok' if creds_configured else 'warn' }}">
+        {% if creds_configured %}
+          &#9679; Credentials loaded from .env
+        {% else %}
+          &#9679; No credentials found — set BINANCE_TESTNET_API_KEY / BINANCE_TESTNET_API_SECRET in .env, or use Dry Run
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Place Order</h2>
+        <form method="post" action="/place-order">
+          <label>Symbol
+            <input type="text" name="symbol" placeholder="BTCUSDT"
+                   value="{{ form.symbol if form else 'BTCUSDT' }}" required>
+          </label>
+
+          <label>Side
+            <select name="side">
+              {% for s in sides %}
+                <option value="{{ s }}" {% if form and form.side == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>Order Type
+            <select name="order_type" id="order_type" onchange="toggleFields()">
+              {% for t in order_types %}
+                <option value="{{ t }}" {% if form and form.order_type == t %}selected{% endif %}>{{ t }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label>Quantity
+            <input type="text" name="quantity" placeholder="0.01"
+                   value="{{ form.quantity if form else '' }}" required>
+          </label>
+
+          <label id="price_field">Price <span class="hint">(LIMIT / STOP)</span>
+            <input type="text" name="price" placeholder="65000"
+                   value="{{ form.price if form else '' }}">
+          </label>
+
+          <label id="stop_price_field">Stop Price <span class="hint">(STOP / STOP_MARKET)</span>
+            <input type="text" name="stop_price" placeholder="58000"
+                   value="{{ form.stop_price if form else '' }}">
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" name="dry_run" {% if form and form.dry_run %}checked{% endif %}>
+            Dry run (simulate locally, no network call)
+          </label>
+
+          <button type="submit" class="btn-primary">Place Order</button>
+        </form>
+
+        <form method="post" action="/check-auth" class="check-auth-form">
+          <label class="checkbox-row">
+            <input type="checkbox" name="dry_run">
+            Dry run
+          </label>
+          <button type="submit" class="btn-secondary">Check Credentials</button>
+        </form>
+      </section>
+
+      <section class="card output">
+        <h2>Result</h2>
+
+        {% if error %}
+          <div class="alert alert-error">
+            <strong>FAILED</strong><br>{{ error }}
+          </div>
+        {% endif %}
+
+        {% if auth_check_result %}
+          <div class="alert {{ 'alert-warn' if auth_check_result.warning else 'alert-success' }}">
+            <strong>Credentials valid.</strong><br>
+            canTrade: {{ auth_check_result.can_trade }}
+            {% if auth_check_result.warning %}
+              <br><br>Reading works, but trading permission is <strong>not</strong> enabled
+              on this key. Re-generate it at testnet.binancefuture.com with trading enabled.
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if request_summary %}
+          <div class="summary">
+            <h3>Order Request</h3>
+            <table>
+              <tr><td>Symbol</td><td>{{ request_summary.symbol }}</td></tr>
+              <tr><td>Side</td><td>{{ request_summary.side }}</td></tr>
+              <tr><td>Type</td><td>{{ request_summary.order_type }}</td></tr>
+              <tr><td>Quantity</td><td>{{ request_summary.quantity }}</td></tr>
+              <tr><td>Price</td><td>{{ request_summary.price }}</td></tr>
+              <tr><td>Stop Px</td><td>{{ request_summary.stop_price }}</td></tr>
+              <tr><td>Mode</td><td>{{ request_summary.mode }}</td></tr>
+            </table>
+          </div>
+        {% endif %}
+
+        {% if response_summary %}
+          <div class="summary">
+            <h3>Order Response</h3>
+            <table>
+              <tr><td>Order ID</td><td>{{ response_summary.order_id }}</td></tr>
+              <tr><td>Status</td><td>{{ response_summary.status }}</td></tr>
+              <tr><td>Symbol</td><td>{{ response_summary.symbol }}</td></tr>
+              <tr><td>Side</td><td>{{ response_summary.side }}</td></tr>
+              <tr><td>Type</td><td>{{ response_summary.order_type }}</td></tr>
+              <tr><td>Orig Qty</td><td>{{ response_summary.orig_qty }}</td></tr>
+              <tr><td>Executed Qty</td><td>{{ response_summary.executed_qty }}</td></tr>
+              {% if response_summary.avg_price and response_summary.avg_price not in ("0", "0.00") %}
+                <tr><td>Avg Fill Price</td><td>{{ response_summary.avg_price }}</td></tr>
+              {% endif %}
+            </table>
+          </div>
+          <div class="alert alert-success">
+            <strong>SUCCESS</strong> — order {{ response_summary.order_id }} placed with status {{ response_summary.status }}.
+          </div>
+        {% endif %}
+
+        {% if not error and not request_summary and not auth_check_result %}
+          <p class="placeholder">Submit an order or check your credentials to see results here.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <footer>
+      Base URL: {{ base_url }} &nbsp;·&nbsp; Full request/response detail is always logged to <code>logs/trading_bot.log</code>
+    </footer>
+  </div>
+
+  <script>
+    function toggleFields() {
+      const type = document.getElementById('order_type').value;
+      const priceField = document.getElementById('price_field');
+      const stopField = document.getElementById('stop_price_field');
+      priceField.style.display = (type === 'LIMIT' || type === 'STOP') ? 'block' : 'none';
+      stopField.style.display = (type === 'STOP' || type === 'STOP_MARKET') ? 'block' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', toggleFields);
+  </script>
+</body>
+</html>
